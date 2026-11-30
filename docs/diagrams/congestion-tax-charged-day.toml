@@ -1,0 +1,38 @@
+# congestion-tax business rule, worked: one charged day of a car in Gothenburg, its passages on the tariff of the day,
+# the single charge windows they open and the daily maximum. Content as published
+# (docs/diagrams/congestion-tax-charged-day.html before round 12).
+# Build: python3 ~/.claude/skills/arch-diagrams/scripts/build.py docs/diagrams/congestion-tax-charged-day.toml
+
+[diagram]
+name = "congestion-tax-charged-day"
+layout = "timeline"
+theme = "default"
+title = "A charged day in Gothenburg, 2013-02-08"
+eyebrow = "congestion-tax · business rules"
+description = """The ten passages of a car on 2013-02-08 in Gothenburg on the tariff of the day, the five 60-minute \
+single charge windows they open, each charging its highest fee (SEK 8, 13, 18, 18, and 13), the free passage at 18:35 \
+that opens none, and the SEK 70 of the windows capped at the daily maximum of SEK 60."""
+
+[timeline]
+start = "06:00"
+end = "19:00"
+tariff = [["06:00", "8"], ["06:30", "13"], ["07:00", "18"], ["08:00", "13"], ["08:30", "8"], ["15:00", "13"],
+          ["15:30", "18"], ["17:00", "13"], ["18:00", "8"], ["18:30", "Free"]]
+passages = ["06:20", "06:27", "14:35", "15:29", "15:47", "16:01", "16:48", "17:49", "18:29", "18:35"]
+free = ["18:35"]
+windows = [
+  { at = "06:20", charge = "SEK 8" },
+  { at = "14:35", charge = "SEK 13" },
+  { at = "15:47", charge = "SEK 18" },
+  { at = "16:48", charge = "SEK 18" },
+  { at = "17:49", charge = "SEK 13" },
+]
+maximum = 60
+maximum_label = "Daily maximum, SEK 60"
+sum_label = "Five windows, SEK 70"
+over_label = "SEK 10 not owed"
+
+[result]
+name = "SEK 60"
+kind = "charge"
+note = ["Owed on 2013-02-08"]
