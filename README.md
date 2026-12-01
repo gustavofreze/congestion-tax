@@ -63,8 +63,8 @@ of its windows, capped at the daily maximum. Figure 2 prices the second day of t
 Over the whole example of the challenge, the car owes SEK 89: SEK 21 on 2013-02-07, the SEK 60 of Figure 2 on
 2013-02-08, SEK 8 on 2013-03-26, and nothing on the toll-free days.
 
-Sources: [congestion-tax-owes-anything.html](docs/diagrams/congestion-tax-owes-anything.html),
-[congestion-tax-charged-day.html](docs/diagrams/congestion-tax-charged-day.html).
+Sources: [congestion-tax-owes-anything.toml](docs/diagrams/congestion-tax-owes-anything.toml),
+[congestion-tax-charged-day.toml](docs/diagrams/congestion-tax-charged-day.toml).
 
 ### Flow
 
@@ -74,7 +74,7 @@ Sources: [congestion-tax-owes-anything.html](docs/diagrams/congestion-tax-owes-a
   <sub>Figure 3. Communication of the Congestion Tax service.</sub>
 </p>
 
-Sources: [congestion-tax-flow.html](docs/diagrams/congestion-tax-flow.html).
+Sources: [congestion-tax-flow.toml](docs/diagrams/congestion-tax-flow.toml).
 
 ### Use cases
 

@@ -1,0 +1,47 @@
+# congestion-tax communication: an HTTP client posts the passages of a vehicle; the service takes the city's tax rules
+# from its cache or, on a miss, from PostgreSQL, and answers with the tax per day. Content as published (round 12).
+# Build: python3 ~/.claude/skills/arch-diagrams/scripts/build.py docs/diagrams/congestion-tax-flow.toml
+
+[diagram]
+name = "congestion-tax-flow"
+layout = "flow"
+theme = "default"
+title = "Congestion Tax service communication"
+eyebrow = "congestion-tax · communication"
+description = """One calculation through the congestion-tax service: an HTTP client posts the passages of a vehicle in \
+a city, the service reads the city's tax rules from PostgreSQL when its cache has none, prices each day and answers \
+with the tax per day and the total. It calls no dependency and writes nothing."""
+
+[focal]
+name = "congestion-tax"
+kind = "service"
+subtitle = "Congestion tax of a vehicle in a city"
+groups = [
+  ["Calculation", "Per day and in total"],
+  ["Tax periods", "Rules by date"],
+  ["Rules cache", "Found cities only"],
+  ["Health", "Liveness, readiness"],
+]
+
+[[callers]]
+name = "API client"
+kind = "app"
+note = ["Postman collection,", "any HTTP client"]
+ask = "Passages of a vehicle"
+response = "Tax per day"
+
+[[dependencies]]
+name = "No peer call"
+note = "Standalone service"
+placeholder = true
+
+[store]
+name = "PostgreSQL"
+tech = "postgresql"
+note = ["tax_rules, tax_periods"]
+kind = "database"
+write = "Reads rules on a miss"
+commit = "Rules document"
+
+[legend]
+card = "Caller"

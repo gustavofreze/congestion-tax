@@ -1,0 +1,70 @@
+# congestion-tax business rule: the three checks a local day of passages goes through before any fee is computed, and
+# the outcome of each. Content as published (docs/diagrams/congestion-tax-owes-anything.html before round 12).
+# Build: python3 ~/.claude/skills/arch-diagrams/scripts/build.py docs/diagrams/congestion-tax-owes-anything.toml
+
+[diagram]
+name = "congestion-tax-owes-anything"
+layout = "decision"
+theme = "default"
+title = "Does a day owe anything? Gothenburg, 2013"
+eyebrow = "congestion-tax · business rules"
+description = """The three checks a local day of passages goes through before any fee is computed: a day no tax \
+period covers is refused with 422, an exempt vehicle (bus, diplomat, emergency, foreign, military, or motorcycle) owes \
+nothing on any day, a toll-free day (a Saturday or Sunday, any day of July, a public holiday, or the day before one) \
+owes nothing whatever the passages, and every other day is a charged day."""
+
+[start]
+name = "One local day of passages"
+kind = "day of passages"
+
+[[check]]
+name = "Tax period in force?"
+kind = "tax period"
+note = ["Gothenburg: 2013-01-01 to 2013-12-31"]
+when = "No"
+otherwise = "Yes"
+[check.outcome]
+name = "Request refused"
+badge = "422"
+code = "PASSAGE_OUTSIDE_TAX_PERIODS"
+note = ["2014-02-04 falls in no tax period of Gothenburg"]
+
+[[check]]
+name = "Exempt vehicle?"
+kind = "vehicle"
+note = ["Listed by the tax period"]
+when = "Yes"
+otherwise = "No"
+[check.outcome]
+name = "Owes nothing, on any day"
+badge = "SEK 0"
+tiles = [
+  { name = "Bus", kind = "bus" },
+  { name = "Diplomat", kind = "diplomat vehicle" },
+  { name = "Emergency", kind = "emergency vehicle" },
+  { name = "Foreign", kind = "foreign vehicle" },
+  { name = "Military", kind = "military vehicle" },
+  { name = "Motorcycle", kind = "motorcycle" },
+]
+
+[[check]]
+name = "Toll-free day?"
+kind = "toll-free day"
+note = ["Calendar of the tax period"]
+when = "Yes"
+otherwise = "No"
+[check.outcome]
+name = "Owes nothing, whatever the passages"
+badge = "SEK 0"
+columns = 2
+items = [
+  { name = "Saturday or Sunday", kind = "weekend", note = "2013-02-09" },
+  { name = "Any day of July", kind = "summer month", note = "2013-07-15" },
+  { name = "Public holiday", kind = "public holiday", note = "2013-03-29" },
+  { name = "Day before a public holiday", kind = "day before a holiday", note = "2013-03-28" },
+]
+
+[end]
+name = "Charged day"
+kind = "charge"
+note = ["Priced from its passages: tariff fees, single charge windows, and the daily maximum of the period"]
