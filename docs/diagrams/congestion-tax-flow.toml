@@ -27,7 +27,7 @@ groups = [
 name = "API client"
 kind = "app"
 note = ["Postman collection,", "any HTTP client"]
-ask = "Passages of a vehicle"
+ask = "Sends passages"
 response = "Tax per day"
 
 [[dependencies]]
@@ -40,7 +40,7 @@ name = "PostgreSQL"
 tech = "postgresql"
 note = ["tax_rules, tax_periods"]
 kind = "database"
-write = "Reads rules on a miss"
+write = "Reads rules on miss"
 commit = "Rules document"
 
 [legend]
